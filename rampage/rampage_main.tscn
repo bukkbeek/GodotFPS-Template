@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bwjdh3kl9m4x8"]
+
+; Rampage mode main scene.
+; rampage_game.gd builds the entire level at runtime.
+; Existing player, HUD, and input systems are reused from the base project.
+
+[ext_resource type="Script" path="res://rampage/rampage_game.gd" id="1_rmpg"]
+[ext_resource type="Script" uid="uid://bee0xk53hkjjw" path="res://common/managers/input_manager.gd" id="2_inpt"]
+[ext_resource type="PackedScene" uid="uid://cdbipjyx57al2" path="res://player/player.tscn" id="3_plyr"]
+[ext_resource type="PackedScene" uid="uid://cyu64gank77ya" path="res://common/hud/gameplay_hud.tscn" id="4_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="PSkyMat_rm"]
+sky_horizon_color = Color(0.52, 0.46, 0.44, 1)
+ground_horizon_color = Color(0.36, 0.30, 0.26, 1)
+energy_multiplier = 1.1
+sun_angle_max = 55.0
+
+[sub_resource type="Sky" id="Sky_rm"]
+sky_material = SubResource("PSkyMat_rm")
+
+[sub_resource type="Environment" id="Env_rm"]
+background_mode = 2
+sky = SubResource("Sky_rm")
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.46, 0.40, 0.36, 1)
+fog_density = 0.007
+glow_enabled = true
+
+[node name="RampageMain" type="Node3D"]
+script = ExtResource("1_rmpg")
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("2_inpt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_rm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 18, 0)
+light_color = Color(1.0, 0.90, 0.80, 1)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("3_plyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="GameplayHUD" parent="HUD" instance=ExtResource("4_hud")]
