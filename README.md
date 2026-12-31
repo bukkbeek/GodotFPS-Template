@@ -8,7 +8,7 @@ A beginner-friendly, modular, free and open-source FPS (first-person shooter) te
 
 Includes player movement, aim-down-sights (ADS), a complete hitscan weapon system, ammo, health, a test level, vehicles, and common FPS utilities you can strip or extend.
 
-> **Work in progress:** This project is still under  development. You may encounter bugs, incomplete code.
+> **Work in progress:** This project is still under development. You may encounter bugs, incomplete code.
 > The README currently includes a brief tutorial for understanding the project structure. A more comprehensive tutorial is planned for a future update.
 
 
@@ -27,7 +27,7 @@ Includes player movement, aim-down-sights (ADS), a complete hitscan weapon syste
 
 ## Built With
 
-- [Godot 4.6](https://godotengine.org/)
+- [Godot 4.8](https://godotengine.org/)
 - 3D assets + FPS arms animations by [bukkbeek](https://bukkbeek.github.io)
 - VFX from [EffectBlocks](https://bukkbeek.itch.io/effectblocks) by [bukkbeek](https://bukkbeek.github.io)
 - SFX from [Pixabay](https://pixabay.com/)
@@ -44,20 +44,20 @@ This *feature list* is not completed but I will update and migrate all descripti
 | --- | --- | --- | --- | --- |
 | 1.1 | Gameplay: player | Player movement and control systems at `res://player/player.tscn` | complete | 0.1 |
 | 1.2 | Gameplay: input | Input handled at `res://common/managers/input_manager.gd` | complete | 0.1 |
-| 1.3 | Gamplay: global autoload | `res://common/autoloads/global.gd` | Complete | 0.1 |
+| 1.3 | Gameplay: global autoload | `res://common/autoloads/global.gd` | Complete | 0.1 |
 | 2.0 | Weapons: base | weapons inherited from `res://common/weapon/weapon_base.tscn` managed using `res://common/managers/weapons_manager.gd` | complete | 0.1 |
-| 2.0.1 | Weapons: ammo refill | tracked using autoload: `res://common/autoloads/bullets.gd`, ammo loot can use: `res://common/utils/ammo_refil.gd` | Complete | 0.1 |
+| 2.0.1 | Weapons: ammo refill | tracked using autoload: `res://common/autoloads/bullets.gd`, ammo loot can use: `res://common/utils/ammo_refill.gd` | Complete | 0.1 |
 | 2.1 | Weapons: knife | `res://weapons/knife.tscn` (using hitscan) | complete | 0.1 |
 | 2.2 | Weapons: Pistol | `res://weapons/pistol.tscn` | complete | 0.1 |
-| 2.3 | Weapons: Assault rifle | `res://weapons/assualt_rifle.tscn` | complete | 0.1 |
-| 2.4 | Weapons: Assault burst rifle | `res://weapons/assualt_burst.tscn` | complete | 0.1 |
+| 2.3 | Weapons: Assault rifle | `res://weapons/assault_rifle.tscn` | complete | 0.1 |
+| 2.4 | Weapons: Assault burst rifle | `res://weapons/assault_burst.tscn` | complete | 0.1 |
 | 2.5 | Weapons: LMG | `res://weapons/lmg.tscn` | complete | 0.1 |
 | 2.6 | Weapons: SMG | FPS arms animations done/ needs implementation | in progress | - |
 | 2.7 | Weapons: Shotgun | FPS arms animations done/ needs implementation | in progress | - |
 | 2.8 | Weapons: Sniper | FPS arms animations done/ needs implementation | in progress | - |
 | 2.9 | Weapons: Rifle | FPS arms animations done/ needs implementation | in progress | - |
 | 2.10 | Weapons: Railgun | FPS arms animations done/ needs implementation | in progress | - |
-| 2.11 | Weapons: Flamethrower | FPS arms animations done/ needs implementation | - |
+| 2.11 | Weapons: Flamethrower | FPS arms animations done/ needs implementation | in progress | - |
 | 2.12 | Weapons: Grenade launcher | FPS arms animations done/ needs implementation | in progress | - |
 | 2.13 | Weapons: Hand grenade | FPS arms animations done/ needs implementation | in progress | - |
 | 2.14 | Weapons: Smoke grenade | FPS arms animations done/ needs implementation | in progress | - |
@@ -65,18 +65,18 @@ This *feature list* is not completed but I will update and migrate all descripti
 | 3.0 | Enemy: base | Enemies inherit  `res://common/enemy/enemy_base.tscn` - these are patrol-see-chase-attack type zombie enemies| Complete | 0.1 |
 | 3.1 | Enemy: undead | `res://enemies/undead.tscn` | Complete | 0.1 |
 | 4 | Interactives | World interactable gameplay items path: `res://world/interactive_items/`| Complete | 0.1 |
-| 4.1 | Interactives: Ammo refill pickup | `res://common/utils/ammo_refil.tscn` | Complete | 0.1 |
+| 4.1 | Interactives: Ammo refill pickup | `res://common/utils/ammo_refill.tscn` | Complete | 0.1 |
 | 4.2 | Interactives: auto door | `res://world/auto_door/door.tscn` | Complete | 0.1 |
 | 4.3 | Interactives: Exploding barrel | `res://world/interactive_items/exploding_barrel.tscn` | Complete | 0.1 |
-| 4.4 | Interactives: Vehicle | Drivable vehicle system (drive, steering, brake, enter/exit) |  `res://resources/vehicle/vehicle.gd` | Complete | 0.1 |
-| 4.4.1 | Interactives: Vehicle: jeep | Vehicle camera + engine audio tuning | `res://resources/vehicle/jeep.tscn` note: needs tuning | complete | 0.1 |
+| 4.4 | Interactives: Vehicle | Drivable vehicle system (drive, steering, brake, enter/exit): `res://resources/vehicle/vehicle.gd` | Complete | 0.1 |
+| 4.4.1 | Interactives: Vehicle: jeep | Vehicle camera + engine audio tuning: `res://resources/vehicle/jeep.tscn` (needs tuning) | complete | 0.1 |
 | 5 | UI: HUD and feedback systems | `res://common/hud/` | Basic | 0.1 |
 | 5.1 | UI: Gameplay HUD (health/weapon/ammo) | `res://common/hud/gameplay_hud.tscn`, `res://common/hud/hud.gd` | Basic | 0.1 |
 | 5.2 | UI: Crosshair behaviors | `res://common/hud/crosshair.gd` | Basic | 0.1 |
 | 5.3 | UI: Damage display feedback | `res://common/hud/damage_display.gd` | Basic | 0.1 |
 | 6 | SFX| `res://resources/sfx/`, `res://player/sfx/` | Basic | 0.1 |
 | 6.1 | SFX: Weapon sounds (fire/reload/switch/empty) | `res://resources/sfx/weapons/` | Basic | 0.1 |
-| 6.2 | SFX: Movement and interaction sounds | `res://player/sfx/`, `res://resources/sfx/door_open.wav.import` | Basic | 0.1 |
+| 6.2 | SFX: Movement and interaction sounds | `res://player/sfx/`, `res://resources/sfx/door_open.wav` | Basic | 0.1 |
 | 6.3 | SFX: Enemy and other | `res://resources/undead/sfx/` | Basic | 0.1 |
 | 7 | VFX |Visual effects systems and assets  `res://resources/vfx/`, `res://resources/undead/vfx/` | Complete | 0.1 |
 | 7.1 | VFX  Muzzle flashes | `res://resources/vfx/muzzle_flash/vfx_muzzle_1.tscn` | Complete | 0.1 |
@@ -115,7 +115,8 @@ Remap everything under **Project → Project Settings → Input Map**.
 | Path | Role |
 | --- | --- |
 | `main.tscn` | Entry scene |
-| `common/` | Shared scripts: autoloads, weapons base, managers, utilities |
+| `common/` | Shared scripts and base scenes: autoloads, weapon and enemy base, managers, HUD, spawner, utilities |
+| `enemies/` | Individual enemy scenes (undead) |
 | `player/` | Player scene + movement, health, camera |
 | `weapons/` | Individual weapon scenes (pistol, rifles, knife, etc.) |
 | `world/` | Levels and interactive props |
@@ -157,7 +158,7 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 | **Gameplay connections** | `focused_aim_fov`, `focused_aim_angle`, `standard_aim_angle` |
 | **SFX / VFX** | Audio nodes, `firing_vfx`, `bullet_decal`, muzzle marker |
 
-### Ammo Refill Pickup (`common/utils/ammo_refil.gd`)
+### Ammo Refill Pickup (`common/utils/ammo_refill.gd`)
 
 | Variable | Purpose |
 | --- | --- |
@@ -197,6 +198,13 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 | Version | Notes |
 | --- | --- |
 | `v0.1` | Initial release. |
+| `v0.2` | Upgraded to Godot 4.8 and fixed gameplay bugs (see below). |
+
+**Upgrading from v0.1**
+
+- Open the project with Godot 4.8 or newer.
+- Misspelled files were renamed: `ammo_refil` is now `ammo_refill`, `assualt_rifle` is now `assault_rifle`, `assualt_burst` is now `assault_burst`. The weapon nodes on the player are now `AssaultRifle` and `AssaultBurstRifle`. Scene UIDs did not change, so scenes that reference these files keep working. Update any script that loads them by path.
+- The spawner's `min_spawn_time` now defaults to `2.0` (was `10.0`), so spawners speed up over time down to that value. Set it to your `spawn_time` for a constant rate.
 
 ---
 
