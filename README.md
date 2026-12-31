@@ -216,7 +216,7 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 | --- | --- |
 | [bukkbeek](https://bukkbeek.github.io) | Project author, 3D assets, FPS arm animations, VFX |
 | [EffectBlocks](https://bukkbeek.itch.io/effectblocks) | VFX library |
-| [Pixabay](https://pixabay.com/) | Most other sound effects (sources not recorded per file) |
+| [Pixabay](https://pixabay.com/) | Other sound effects (as far as I remember; not recorded per file) |
 | [Kenney](https://kenney.nl/) | Metal footstep and empty-gun sounds (CC0) |
 | [Mesh2Motion](https://mesh2motion.org/) | Undead character animations (CC0) |
 | [Share Tech](https://fonts.google.com/specimen/Share+Tech) by Carrois Type Design | Font (SIL OFL 1.1) |

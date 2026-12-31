@@ -24,7 +24,7 @@ By [bukkbeek](https://bukkbeek.github.io), under the [asset license](ASSETS_LICE
 
 ## Sound effects without a confirmed source
 
-Most of these came from [Pixabay](https://pixabay.com/sound-effects/) ([Pixabay Content License](https://pixabay.com/service/license-summary/)), but the source of each file was not recorded. Do not rely on this project for permission to reuse them.
+As far as bukkbeek remembers, these came from [Pixabay](https://pixabay.com/sound-effects/) ([Pixabay Content License](https://pixabay.com/service/license-summary/)), but the source of each file was not recorded. Do not rely on this project for permission to reuse them.
 
 - `player/sfx/footstep_ground.ogg`, `player/sfx/footstep_jump.wav`
 - `resources/sfx/door_open.wav`, `resources/sfx/engine.wav`
