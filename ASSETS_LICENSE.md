@@ -6,7 +6,7 @@ This license covers the art assets made by bukkbeek in this project ("the Assets
 
 It does not cover the code, which is under the [MIT License](LICENSE), or third-party files, which keep the licenses listed in [CREDITS.md](CREDITS.md).
 
-Some of the visual effects come from bukkbeek's [EffectBlocks](https://bukkbeek.itch.io/effectblocks) pack. This license covers only the effects included in this project. The full pack has its own terms, which do not allow reselling or redistributing the pack.
+The visual effects come from bukkbeek's [EffectBlocks](https://bukkbeek.itch.io/effectblocks) pack. This license covers only the effects included in this project. The full pack has its own terms, which do not allow reselling or redistributing the pack.
 
 ## You may, free of charge
 
