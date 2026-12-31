@@ -21,4 +21,13 @@ By [bukkbeek](https://bukkbeek.github.io), under the [asset license](ASSETS_LICE
 | `icon.svg` | Godot logo, Copyright (c) 2017 Andrea Calabró | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `player/sfx/footstep_metal.ogg` | `impactMetal_light_004` from [Impact Sounds](https://kenney.nl/assets/impact-sounds) by Kenney, volume adjusted | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `resources/sfx/weapons/no_bullets.wav` | `click_004` from [Interface Sounds](https://kenney.nl/assets/interface-sounds) by Kenney, volume adjusted | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| All other sound effects | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+
+## Sound effects without a confirmed source
+
+Most of these came from [Pixabay](https://pixabay.com/sound-effects/) ([Pixabay Content License](https://pixabay.com/service/license-summary/)), but the source of each file was not recorded. Do not rely on this project for permission to reuse them.
+
+- `player/sfx/footstep_ground.ogg`, `player/sfx/footstep_jump.wav`
+- `resources/sfx/door_open.wav`, `resources/sfx/engine.wav`
+- `resources/sfx/weapons/`: `change_weapon.wav`, `pistol.wav`, `reload.wav`, `smg.wav`
+- `resources/undead/sfx/`: `undead_alert.wav`, `undead_attack.wav`, `undead_die.wav`, `undead_spawn.wav`
+- `resources/vfx/explosions/standard_explosion.wav`
