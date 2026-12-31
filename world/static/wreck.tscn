@@ -47,6 +47,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("2_tgaol")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1888986835]
+collision_layer = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1374152482]
 shape = SubResource("ConcavePolygonShape3D_8ufqd")

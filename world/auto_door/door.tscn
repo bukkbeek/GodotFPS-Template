@@ -373,6 +373,7 @@ mesh = SubResource("ArrayMesh_rmmck")
 skeleton = NodePath("")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1498597427]
+collision_layer = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1562202485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.7, -0.9999999)
@@ -408,6 +409,7 @@ shape = SubResource("BoxShape3D_jgfw1")
 
 [node name="DoorR" type="StaticBody3D" parent="." unique_id=784012338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+collision_layer = 5
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorR" unique_id=1943058623]
@@ -420,6 +422,7 @@ skeleton = NodePath("")
 
 [node name="DoorL" type="StaticBody3D" parent="." unique_id=826335858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+collision_layer = 5
 metadata/_edit_group_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorL" unique_id=1058963171]

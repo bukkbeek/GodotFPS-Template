@@ -328,6 +328,7 @@ radius = 1.0
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k43t5"]
 
 [node name="Jeep" type="VehicleBody3D" unique_id=723106704 node_paths=PackedStringArray("door_mesh", "door_outline_mesh", "vehicle_outline_mesh", "animation_player", "engine_audio")]
+collision_layer = 5
 mass = 1200.0
 script = ExtResource("1_k43t5")
 door_mesh = NodePath("Door/jeep_door")

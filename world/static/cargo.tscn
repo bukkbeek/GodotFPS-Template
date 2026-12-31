@@ -45,6 +45,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("2_jgvb1")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=774307306]
+collision_layer = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1843020582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6450873e-05, 2.5, 5.8412547e-06)
