@@ -218,6 +218,7 @@ Third-party files keep their own licenses. See [CREDITS.md](CREDITS.md) for the 
 | [bukkbeek](https://bukkbeek.github.io) | Project author, 3D assets, FPS arm animations, VFX |
 | [EffectBlocks](https://bukkbeek.itch.io/effectblocks) | VFX library |
 | [Pixabay](https://pixabay.com/) | Sound effects |
+| [Kenney](https://kenney.nl/) | Metal footstep and empty-gun sounds (CC0) |
 | [Mesh2Motion](https://mesh2motion.org/) | Undead character animations (CC0) |
 | [Share Tech](https://fonts.google.com/specimen/Share+Tech) by Carrois Type Design | Font (SIL OFL 1.1) |
 
