@@ -10,6 +10,7 @@ By [bukkbeek](https://bukkbeek.github.io), under the [asset license](ASSETS_LICE
 | --- | --- |
 | `resources/player/`, `resources/props/`, `resources/undead/fps_demo_undead.glb` | 3D models (handmade) and FPS arms animations. The undead animations are listed below. |
 | `resources/vfx/`, `resources/undead/vfx/` (except audio) | VFX, from [EffectBlocks](https://bukkbeek.itch.io/effectblocks) |
+| `resources/sfx/weapons/knife_swing.wav` | Knife swing, generated with a script for this project |
 | `resources/textures/`, `resources/materials/` | Textures and materials for the models and VFX |
 
 ## Third-party files
