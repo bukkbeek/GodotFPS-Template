@@ -251,8 +251,9 @@ Each hitbox is a physical bone with its own `damage_multiplier` (`common/enemy/e
 
 ## License
 
-This project is under MIT license. You can fork, edit, use the repo as you want.
-But you are prohibited to resell any asset originating from this project including 3D assets, VFX, SFX (credits: [Pixabay](https://pixabay.com/)) and animations (Credits: [Mesh2Motion](https://mesh2motion.org/))
+- **Code:** [MIT License](LICENSE). You can use, edit, fork and sell it.
+- **Assets made by bukkbeek** (3D models, FPS arms animations, textures, materials, VFX): [asset license](ASSETS_LICENSE.md). Use and edit them for free in any project, including games you sell. You may not resell the assets themselves.
+- **Third-party files** (font, sounds, undead animations, Godot icon): these keep their own licenses. [CREDITS.md](CREDITS.md) lists them, and the sounds whose source is not confirmed.
 
 ---
 
@@ -264,6 +265,10 @@ But you are prohibited to resell any asset originating from this project includi
 | --- | --- |
 | [bukkbeek](https://bukkbeek.github.io) | Project author, 3D assets, FPS arm animations, VFX |
 | [EffectBlocks](https://bukkbeek.itch.io/effectblocks) | VFX library |
-| [Pixabay](https://pixabay.com/) | Sound effects |
-| [Mesh2Motion](https://mesh2motion.org/) | Undead character animations |
+| [Pixabay](https://pixabay.com/) | Other sound effects (as far as I remember; not recorded per file) |
+| [Kenney](https://kenney.nl/) | Metal footstep and empty-gun sounds (CC0) |
+| [Mesh2Motion](https://mesh2motion.org/) | Undead character animations (CC0) |
+| [Share Tech](https://fonts.google.com/specimen/Share+Tech) by Carrois Type Design | Font (SIL OFL 1.1) |
+
+Per-file sources and licenses: [CREDITS.md](CREDITS.md)
 
