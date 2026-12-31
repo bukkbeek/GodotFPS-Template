@@ -27,6 +27,11 @@ func _on_bullets_changed() -> void:
 		bullets_label.text = "AMMO: --/--"
 		return
 	
+	# Melee weapons have no ammo to show
+	if weapons_manager.current_weapon.is_melee_weapon:
+		bullets_label.text = "AMMO: ∞"
+		return
+	
 	var current_mag = weapons_manager.get_current_mag()
 	var current_ammo = weapons_manager.get_current_ammo()
 	
@@ -52,5 +57,6 @@ func _on_player_health_changed(_health_change:float,current_health:float,max_hea
 		
 
 func update_health_bar(current_health,max_health) -> void:
-	health_bar.value = current_health
+	# Set the maximum first, the bar clamps its value to it
 	health_bar.max_value = max_health
+	health_bar.value = current_health

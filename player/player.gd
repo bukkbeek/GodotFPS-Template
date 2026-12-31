@@ -23,15 +23,7 @@ var is_aiming: bool = false
 @onready var camera: Camera3D = %MainCamera
 @onready var audio_manager: Node3D = $AudioManager
 @onready var weapons_manager: Node3D = $WeaponsManager
-
-@export var weapon:Node3D
-var walk_anim:float = 0.0
-var sprint_anim:float = 0.0
-
-
-
-# Animation blend speeds
-const ANIM_BLEND_SPEED: float = 20.0
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 # Audio tracking
 var was_on_floor: bool = false
@@ -94,11 +86,11 @@ func _physics_process(delta: float) -> void:
 			velocity.x = direction.x * speed
 			velocity.z = direction.z * speed
 		else:
-			velocity.x = lerp(velocity.x, direction.x * speed, delta * inertia_ground)
-			velocity.z = lerp(velocity.z, direction.x * speed, delta * inertia_ground)
+			velocity.x = lerp(velocity.x, 0.0, delta * inertia_ground)
+			velocity.z = lerp(velocity.z, 0.0, delta * inertia_ground)
 	else:
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * inertia_air)
-		velocity.z = lerp(velocity.z, direction.x * speed, delta * inertia_air)
+		velocity.z = lerp(velocity.z, direction.z * speed, delta * inertia_air)
 
 	# head bob
 	t_bob += velocity.length() * float(is_on_floor()) * delta
@@ -166,9 +158,10 @@ func _headbob(time) -> Vector3:
 
 
 func get_damage(damage:float,direction:Vector3, is_enemy_damage:bool = false) -> void:
-	current_health -= damage
-	if current_health < 0.0:
-		current_health = 0.0
+	if not is_alive:
+		return
+	current_health = maxf(current_health - damage, 0.0)
+	if current_health <= 0.0:
 		is_alive = false
 		Global.player_dead.emit()
 	else:

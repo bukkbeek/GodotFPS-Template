@@ -86,13 +86,15 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		player = Global.player
 	
-	if player == null or not is_alive:
+	if not is_alive:
+		return
+
+	if player == null:
+		move_and_slide()
 		return
 
 	# Determine current state
-	if not is_alive:
-		current_state = "dead"
-	elif _player_in_attack_range():
+	if _player_in_attack_range():
 		current_state = "attack"
 	elif _chasing_player():
 		current_state = "move"
@@ -106,24 +108,31 @@ func _physics_process(delta: float) -> void:
 		
 	match state_machine.get_current_node():
 		"idle":
-			velocity = Vector3.ZERO
+			_set_horizontal_velocity(Vector3.ZERO)
 		
 		"walk":
 			nav_agent.set_target_position(player.global_position)
 			var next_nav_point = nav_agent.get_next_path_position()
-			velocity = (next_nav_point - global_transform.origin).normalized() * move_speed
+			var to_next: Vector3 = next_nav_point - global_position
+			to_next.y = 0.0
+			_set_horizontal_velocity(to_next.normalized() * move_speed)
 			_look_at_target(next_nav_point, delta)
 			
 		
 		
 		"attack":
-			velocity = Vector3.ZERO
+			_set_horizontal_velocity(Vector3.ZERO)
 			_look_at_target(player.global_position, delta)
 			
 		"dead":
 			pass
 	
 	move_and_slide()
+
+# Leaves velocity.y alone so gravity keeps working in every state
+func _set_horizontal_velocity(horizontal: Vector3) -> void:
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 
 func _change_state(new_state: String) -> void:
 	# Reset all conditions
@@ -154,6 +163,8 @@ func _change_state(new_state: String) -> void:
 func _look_at_target(target: Vector3, delta: float) -> void:
 	var dir = target - global_position
 	dir.y = 0
+	if dir.is_zero_approx():
+		return
 	dir = dir.normalized()
 
 	var target_yaw = atan2(-dir.x, -dir.z)
@@ -189,7 +200,10 @@ func _deal_damage():
 
 
 func get_damage(damage:float,_direction:Vector3) -> void:
-	current_health -= damage
+	# Ignore hits on a corpse, otherwise one kill is counted several times
+	if not is_alive:
+		return
+	current_health = maxf(current_health - damage, 0.0)
 	update_health_bar()
 	play_sfx(hit_sfx)
 	play_vfx(hit_vfx)
@@ -210,7 +224,11 @@ func die():
 	play_sfx(death_sfx)
 	
 	character_root.visible = false
-	collision_shape.disabled = true
+	# Deferred: damage can arrive from a physics signal (e.g. the jeep bumper)
+	collision_shape.set_deferred("disabled", true)
+	for col_bone in damage_body.get_children():
+		col_bone.set_deferred("collision_layer", 0)
+		col_bone.set_deferred("collision_mask", 0)
 	health_bar.visible = false
 	debug_label.visible = false
 	

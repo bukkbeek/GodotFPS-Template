@@ -8,7 +8,7 @@ extends Node3D
 @export var follow_speed: float = 60.0 
 
 # Weapon index for switching
-#INFO: AVAILABLE_WEAPONS - Pistol is index 0 (default starting weapon)
+#INFO: AVAILABLE_WEAPONS - index 0 is the starting weapon
 @export var weapons_array: Array[Node3D] = []
 var current_weapon_index: int = 0
 var current_weapon: Node3D
@@ -21,7 +21,7 @@ var is_switching: bool = false
 var switch_tween: Tween
 
 func _ready() -> void:
-	# Start with pistol (index 0)
+	# Start with the first weapon in the array
 	current_weapon_index = 0
 	_setup_current_weapon()
 	
@@ -40,32 +40,41 @@ func _setup_current_weapon() -> void:
 		weapon.initialize(main_camera, weapon_ray_cast, ray_cast_origin)
 		weapon.deactivate()
 	
-	# Activate current weapon (pistol) with current aim mode
+	# Activate current weapon with current aim mode
 	current_weapon.activate(current_aim_mode)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# Clamped: a weight above 1.0 overshoots the camera at low frame rates
+	var follow_weight: float = minf(follow_speed * delta, 1.0)
+	
 	# Smoothly interpolate position and rotation to follow camera
 	var target_transform = main_camera.global_transform
 	
 	# Lerp position
-	global_position = global_position.lerp(target_transform.origin, follow_speed * _delta)
+	global_position = global_position.lerp(target_transform.origin, follow_weight)
 	
 	# Slerp rotation (spherical linear interpolation for smooth rotation)
-	var current_basis = global_transform.basis
-	var target_basis = target_transform.basis
-	global_transform.basis = current_basis.slerp(target_basis, follow_speed * _delta)
+	var current_basis = global_transform.basis.orthonormalized()
+	var target_basis = target_transform.basis.orthonormalized()
+	global_transform.basis = current_basis.slerp(target_basis, follow_weight)
 	
 	# Continuous firing for automatic weapons (burst mode)
 	# Pass false to indicate this is NOT the initial press
-	if Input.is_action_pressed("fire") and current_weapon.burst_mode:
+	if Input.is_action_pressed("fire") and current_weapon.burst_mode and _can_use_weapon():
 		current_weapon.try_fire(false)
 
+# Weapons are holstered while driving and hidden while being switched
+func _can_use_weapon() -> bool:
+	return not is_switching and not Global.in_vehicle
+
 func _on_fire_input() -> void:
+	if not _can_use_weapon():
+		return
 	# This is called on initial press, so pass true
 	current_weapon.try_fire(true)
 
 func _on_reload_input() -> void:
-	if current_weapon.is_melee_weapon:
+	if current_weapon.is_melee_weapon or not _can_use_weapon():
 		return
 	current_weapon.start_reload()
 

@@ -4,7 +4,6 @@ extends Node3D
 @export var shake_intensity: float = 0.02
 @export var shake_duration: float = 0.1
 var shake_tween: Tween
-var original_camera_rotation: Vector3
 
 # FOV management
 const BASE_FOV: float = 75.0
@@ -14,7 +13,6 @@ var is_sprinting: bool = false
 var is_aiming: bool = false
 var weapon_aim_fov: float = 60.0
 
-@onready var camera_holder: Node3D = $CameraHolder
 @onready var main_camera: Camera3D = %MainCamera
 
 
@@ -61,9 +59,6 @@ func _on_camera_shake() -> void:
 	if shake_tween:
 		shake_tween.kill()
 	
-	# Store original rotation
-	original_camera_rotation = camera_holder.rotation
-	
 	# Apply random shake offset
 	var shake_offset = Vector3(
 		randf_range(-shake_intensity, shake_intensity),
@@ -71,8 +66,10 @@ func _on_camera_shake() -> void:
 		randf_range(-shake_intensity, shake_intensity)
 	)
 	
-	camera_holder.rotation = original_camera_rotation + shake_offset
+	# Shake the camera itself: CameraHolder carries the mouse look, and moving it
+	# here would fight the player's aim
+	main_camera.rotation = shake_offset
 	
-	# Tween back to original rotation
+	# Tween back to rest
 	shake_tween = create_tween()
-	shake_tween.tween_property(camera_holder, "rotation", original_camera_rotation, shake_duration)
+	shake_tween.tween_property(main_camera, "rotation", Vector3.ZERO, shake_duration)
