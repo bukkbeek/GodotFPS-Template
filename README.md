@@ -202,10 +202,9 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 
 ## License
 
-This project is under MIT license. You can fork, edit, use the repo as you want.
-But you are prohibited to resell any asset originating from this project including 3D assets, VFX, SFX (credits: [Pixabay](https://pixabay.com/)) and animations (Credits: [Mesh2Motion](https://mesh2motion.org/))
-
-Third-party files keep their own licenses. See [CREDITS.md](CREDITS.md) for the source and license of each.
+- **Code:** [MIT License](LICENSE). You can use, edit, fork and sell it.
+- **Assets made by bukkbeek** (3D models, FPS arms animations, textures, materials, VFX): [asset license](ASSETS_LICENSE.md). Use and edit them for free in any project, including games you sell. You may not resell the assets themselves.
+- **Third-party files** (font, sounds, undead animations, Godot icon): these keep their own licenses, listed in [CREDITS.md](CREDITS.md).
 
 ---
 
