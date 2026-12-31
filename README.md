@@ -205,6 +205,8 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 This project is under MIT license. You can fork, edit, use the repo as you want.
 But you are prohibited to resell any asset originating from this project including 3D assets, VFX, SFX (credits: [Pixabay](https://pixabay.com/)) and animations (Credits: [Mesh2Motion](https://mesh2motion.org/))
 
+Third-party files keep their own licenses. See [CREDITS.md](CREDITS.md) for the source and license of each.
+
 ---
 
 ## Credits
@@ -216,5 +218,8 @@ But you are prohibited to resell any asset originating from this project includi
 | [bukkbeek](https://bukkbeek.github.io) | Project author, 3D assets, FPS arm animations, VFX |
 | [EffectBlocks](https://bukkbeek.itch.io/effectblocks) | VFX library |
 | [Pixabay](https://pixabay.com/) | Sound effects |
-| [Mesh2Motion](https://mesh2motion.org/) | Undead character animations |
+| [Mesh2Motion](https://mesh2motion.org/) | Undead character animations (CC0) |
+| [Share Tech](https://fonts.google.com/specimen/Share+Tech) by Carrois Type Design | Font (SIL OFL 1.1) |
+
+Per-file sources and licenses: [CREDITS.md](CREDITS.md)
 
