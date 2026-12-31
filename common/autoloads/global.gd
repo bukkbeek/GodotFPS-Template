@@ -46,6 +46,9 @@ signal player_health_changed(health_change: float, current_health: float, max_he
 signal player_dead
 
 @warning_ignore("unused_signal")
+signal player_respawned
+
+@warning_ignore("unused_signal")
 signal player_sprinting_changed
 
 @warning_ignore("unused_signal")

@@ -3,6 +3,7 @@ extends Control
 @onready var enemies_label: Label = $EnemiesLabel
 @onready var bullets_label: Label = $BulletsLabel
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var death_label: Label = $DeathLabel
 
 var weapons_manager = null
 
@@ -12,6 +13,9 @@ func _ready() -> void:
 	Global.bullets_changed.connect(_on_bullets_changed)
 	Global.player_health_changed.connect(_on_player_health_changed)
 	Global.enemy_count_changed.connect(_on_enemy_count_changed)
+	
+	Global.player_dead.connect(death_label.show)
+	Global.player_respawned.connect(death_label.hide)
 	
 	# Get weapons manager from player
 	if Global.player:

@@ -18,6 +18,16 @@ var t_bob = 0.0
 
 var is_aiming: bool = false
 
+@export_group("Respawn")
+## Seconds between dying and respawning.
+@export var respawn_delay: float = 3.0
+## Seconds without damage after respawning.
+@export var respawn_protection: float = 2.0
+## Where to respawn. Leave empty to use the player's starting position.
+@export var respawn_point: Node3D
+## Falling below this height kills the player.
+@export var fall_limit: float = -30.0
+
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera_holder: Node3D = $CameraPivot/CameraHolder
 @onready var camera: Camera3D = %MainCamera
@@ -34,17 +44,24 @@ const FOOTSTEP_INTERVAL_SPRINT: float = 0.3
 const MAX_HEALTH:float = 100.0
 var current_health:float = 100.0
 var is_alive: bool = true
+var is_protected: bool = false
+var start_transform: Transform3D
+var start_look: Vector2
 const HIT_STAGGER: float = 40.0
 
 
 
 func _ready() -> void:
 	Global.player = self
+	start_transform = global_transform
+	start_look = Vector2(camera_holder.rotation.x, camera_pivot.rotation.y)
 	Global.aim_mode_changed.connect(_on_aim_mode_changed)
 
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_alive:
+		return
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotate_y(-event.relative.x * sensitivity)
 		camera_holder.rotate_x(-event.relative.y * sensitivity)
@@ -57,6 +74,17 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
+
+	# Dead players only fall and slide to a stop
+	if not is_alive:
+		velocity.x = lerp(velocity.x, 0.0, delta * inertia_ground)
+		velocity.z = lerp(velocity.z, 0.0, delta * inertia_ground)
+		move_and_slide()
+		return
+
+	if global_position.y < fall_limit:
+		die()
+		return
 
 	# Detect landing from air
 	if is_on_floor() and not was_on_floor:
@@ -158,12 +186,41 @@ func _headbob(time) -> Vector3:
 
 
 func get_damage(damage:float,direction:Vector3, is_enemy_damage:bool = false) -> void:
-	if not is_alive:
+	if not is_alive or is_protected:
 		return
 	current_health = maxf(current_health - damage, 0.0)
+	Global.player_health_changed.emit(-damage,current_health,MAX_HEALTH, is_enemy_damage)
 	if current_health <= 0.0:
-		is_alive = false
-		Global.player_dead.emit()
+		die()
 	else:
 		velocity +=  direction * HIT_STAGGER
-	Global.player_health_changed.emit(-damage,current_health,MAX_HEALTH, is_enemy_damage)
+
+
+func die() -> void:
+	if not is_alive:
+		return
+	is_alive = false
+	current_health = 0.0
+	Global.player_health_changed.emit(0.0, current_health, MAX_HEALTH, false)
+	Global.player_velocity_changed.emit(Vector3.ZERO)
+	Global.player_sprinting_changed.emit(false)
+	Global.player_dead.emit()
+	
+	await get_tree().create_timer(respawn_delay).timeout
+	respawn()
+
+
+func respawn() -> void:
+	global_transform = respawn_point.global_transform if respawn_point else start_transform
+	camera_holder.rotation.x = start_look.x
+	camera_pivot.rotation.y = start_look.y
+	velocity = Vector3.ZERO
+	
+	current_health = MAX_HEALTH
+	is_alive = true
+	is_protected = true
+	Global.player_health_changed.emit(MAX_HEALTH, current_health, MAX_HEALTH, false)
+	Global.player_respawned.emit()
+	
+	await get_tree().create_timer(respawn_protection).timeout
+	is_protected = false

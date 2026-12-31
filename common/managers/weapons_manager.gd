@@ -63,9 +63,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("fire") and current_weapon.burst_mode and _can_use_weapon():
 		current_weapon.try_fire(false)
 
-# Weapons are holstered while driving and hidden while being switched
+# Weapons are holstered while driving or dead, and hidden while being switched
 func _can_use_weapon() -> bool:
-	return not is_switching and not Global.in_vehicle
+	return not is_switching and not Global.in_vehicle and Global.player.is_alive
 
 func _on_fire_input() -> void:
 	if not _can_use_weapon():

@@ -43,6 +43,7 @@ This *feature list* is not completed but I will update and migrate all descripti
 | ID | Category | Description | Status | Version |
 | --- | --- | --- | --- | --- |
 | 1.1 | Gameplay: player | Player movement and control systems at `res://player/player.tscn` | complete | 0.1 |
+| 1.1.1 | Gameplay: death and respawn | `res://player/player.gd` (settings in the **Respawn** group) | complete | 0.2 |
 | 1.2 | Gameplay: input | Input handled at `res://common/managers/input_manager.gd` | complete | 0.1 |
 | 1.3 | Gameplay: global autoload | `res://common/autoloads/global.gd` | Complete | 0.1 |
 | 2.0 | Weapons: base | weapons inherited from `res://common/weapon/weapon_base.tscn` managed using `res://common/managers/weapons_manager.gd` | complete | 0.1 |
@@ -139,8 +140,12 @@ Remap everything under **Project → Project Settings → Input Map**.
 | `sprint_speed` | Sprint multiplier speed |
 | `jump_velocity` | Jump strength |
 | `sensitivity` | Mouse look sensitivity |
+| `respawn_delay` | Seconds between dying and respawning |
+| `respawn_protection` | Seconds without damage after respawning |
+| `respawn_point` | Node to respawn at (empty: the player's starting position) |
+| `fall_limit` | Falling below this height kills the player |
 
-Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for different max HP or regen behavior.
+Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for different max HP or regen behavior. `Global` emits `player_dead` and `player_respawned` if you want to add your own game over flow.
 
 ### Weapons Manager (`WeaponsManager` on Player)
 
@@ -198,7 +203,7 @@ Health is defined in script (`MAX_HEALTH`, `current_health`); adjust there for d
 | Version | Notes |
 | --- | --- |
 | `v0.1` | Initial release. |
-| `v0.2` | Upgraded to Godot 4.8 and fixed gameplay bugs (see below). |
+| `v0.2` | Upgraded to Godot 4.8 and fixed gameplay bugs and added player respawn (see below). |
 
 **Upgrading from v0.1**
 

@@ -44,6 +44,7 @@ var _cam_pitch: float = 0.0
 func _ready() -> void:
 	camera.current = false
 	Global.activate_pressed.connect(_on_activate_pressed)
+	Global.player_dead.connect(_on_player_dead)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -116,9 +117,14 @@ func _on_activate_pressed() -> void:
 		_enter_vehicle()
 
 
+func _on_player_dead() -> void:
+	if is_driving:
+		_exit_vehicle()
+
+
 func _enter_vehicle() -> void:
 	var player := Global.player
-	if not player:
+	if not player or not player.is_alive:
 		return
 
 	is_driving = true

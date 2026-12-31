@@ -176,11 +176,16 @@ func _look_at_target(target: Vector3, delta: float) -> void:
 
 
 func _player_in_attack_range() -> bool:
-	return global_position.distance_to(player.global_position) < attack_range
+	return player.is_alive and global_position.distance_to(player.global_position) < attack_range
 
 
 
 func _chasing_player() -> bool:
+	# Lose interest in a dead player
+	if not player.is_alive:
+		is_chasing = false
+		return false
+	
 	if _player_in_vision_range():
 		is_chasing = true
 		chase_timer.start(chase_time)
