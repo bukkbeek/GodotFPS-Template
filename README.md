@@ -1,8 +1,8 @@
 # Godot FPS Template
 
 > [!IMPORTANT]
-> **🤖 Heads up: this project makes extensive use of AI.**
-> If that's not something you're comfortable with, this template may not be for you, and that's completely fine. I'd rather you know before you dive in.
+> **🤖 Heads up: AI tools were used in making this project.**
+> The 3D assets are handmade by me, [bukkbeek](https://bukkbeek.github.io). If AI use isn't something you're comfortable with, this template may not be for you, and that's completely fine. I'd rather you know before you dive in.
 
 A beginner-friendly, modular, free and open-source FPS (first-person shooter) template built by [bukkbeek](https://bukkbeek.github.io) for the Godot community.
 
