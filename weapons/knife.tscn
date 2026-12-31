@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c5cmenins5u2w"]
 
 [ext_resource type="PackedScene" uid="uid://dtkna74y7fni" path="res://common/weapon/weapon_base.tscn" id="1_yyc7w"]
+[ext_resource type="AudioStream" uid="uid://xauty10lr35y" path="res://resources/sfx/weapons/knife_swing.wav" id="2_swing"]
 
 [node name="Knife" unique_id=1058031305 instance=ExtResource("1_yyc7w")]
 is_melee_weapon = true
@@ -17,6 +18,9 @@ transform = Transform3D(0.99619466, 0.0075961226, 0.086824074, 0, 0.9961947, -0.
 
 [node name="FocusedAimPosition" parent="." index="1" unique_id=1608304768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.25)
+
+[node name="FiringSFX" parent="SFX" index="0" unique_id=1361007207]
+stream = ExtResource("2_swing")
 
 [node name="fps_demo_arms" parent="." index="6" unique_id=1804116874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.25)
