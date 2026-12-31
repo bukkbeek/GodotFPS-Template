@@ -70,6 +70,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
+# Head bob runs every rendered frame, not every physics tick, so it stays smooth
+# when the frame rate is higher than the physics rate
+func _process(delta: float) -> void:
+	if not is_alive or not is_physics_processing():
+		return
+	t_bob += velocity.length() * float(is_on_floor()) * delta
+	camera_holder.transform.origin = _headbob(t_bob)
+
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity
 	if not is_on_floor():
@@ -120,10 +129,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * inertia_air)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * inertia_air)
 
-	# head bob
-	t_bob += velocity.length() * float(is_on_floor()) * delta
-	camera_holder.transform.origin = _headbob(t_bob)
-	
 	# Handle footstep sounds
 	_handle_footsteps(delta)
 	
