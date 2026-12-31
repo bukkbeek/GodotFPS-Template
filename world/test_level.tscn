@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://i3v82muv47ra"]
 
-[ext_resource type="PackedScene" uid="uid://cgoygf7qkqsrx" path="res://common/utils/ammo_refil.tscn" id="1_434qw"]
+[ext_resource type="PackedScene" uid="uid://cgoygf7qkqsrx" path="res://common/utils/ammo_refill.tscn" id="1_434qw"]
 [ext_resource type="PackedScene" uid="uid://bjg7xseiiam4u" path="res://world/static/cargo.tscn" id="2_kfa7i"]
 [ext_resource type="PackedScene" uid="uid://cnijacbx27yf1" path="res://world/static/block.tscn" id="3_x27he"]
 [ext_resource type="PackedScene" uid="uid://d4chreocdbarb" path="res://world/static/wreck.tscn" id="4_mmx4b"]
@@ -76,7 +76,7 @@ material = SubResource("StandardMaterial3D_ku4rg")
 
 [node name="fps_demo_props" type="Node3D" parent="." unique_id=735944165]
 
-[node name="AmmoRefil" parent="fps_demo_props" unique_id=1503917819 instance=ExtResource("1_434qw")]
+[node name="AmmoRefill" parent="fps_demo_props" unique_id=1503917819 instance=ExtResource("1_434qw")]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 13, 0, -1)
 
 [node name="cargo" parent="fps_demo_props" unique_id=1074046123 instance=ExtResource("2_kfa7i")]

@@ -7,7 +7,7 @@ extends Node3D
 @export var spawn_time: float = 5.0
 @export var time_increment: float = 0.1
 @export var max_spawn_time: float = 10.0
-@export var min_spawn_time: float = 10.0
+@export var min_spawn_time: float = 2.0
 @export var max_items: int = 1
 @export var spawn_range: float = 2.0
 
@@ -21,12 +21,12 @@ func _ready() -> void:
 
 
 func _on_spawn_timer_timeout() -> void:
-	if spawn_time <= max_spawn_time and spawn_time >= min_spawn_time:
-		spawn_time -= time_increment
+	# Speed up over time, but stay inside the configured range
+	spawn_time = clampf(spawn_time - time_increment, min_spawn_time, max_spawn_time)
 	spawn_timer.start(spawn_time)
 	
 	# Only spawn if below max items limit
-	if current_item_count >= max_items:
+	if item == null or current_item_count >= max_items:
 		return
 	
 	var instance = item.instantiate()

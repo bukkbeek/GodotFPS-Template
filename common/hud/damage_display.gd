@@ -1,18 +1,15 @@
 extends Control
 
-const DAMGE_COLOR:= Color(0.5,0,0,0.5)
-const HEAL_COLOR:= Color(0,0.5,0,0.5)
-
 @onready var claw_rect: TextureRect = $ClawRect
 @onready var damage_overlay: ColorRect = $DamageOverlay
 
-var claw_rect_current_pos: Vector2
+var overlay_tween: Tween
+var claw_tween: Tween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	claw_rect.visible = false
 	damage_overlay.visible = false
-	claw_rect_current_pos = position
 	Global.player_health_changed.connect(_on_player_health_changed)
 
 
@@ -46,23 +43,17 @@ func _on_player_health_changed(health_change:float,_current_health:float,_max_he
 			claw_rect.scale.y = randf_range(0.7, 1.5)
 			
 			claw_rect.visible = true
+			if claw_tween:
+				claw_tween.kill()
+			claw_tween = create_tween()
+			claw_tween.tween_interval(2.4)
+			claw_tween.tween_callback(claw_rect.hide)
 		
+		# Restart the fade on every hit, so repeated damage stays visible
+		damage_overlay.modulate.a = 1.0
 		damage_overlay.visible = true
-		
-		await get_tree().create_timer(0.2).timeout
-		damage_overlay.modulate.a = 0.75
-		
-		await get_tree().create_timer(0.2).timeout
-		damage_overlay.modulate.a = 0.50
-		
-		await get_tree().create_timer(0.2).timeout
-		damage_overlay.modulate.a = 0.25
-		
-		await get_tree().create_timer(0.2).timeout
-		damage_overlay.modulate.a = 0.00
-		
-		
-		await get_tree().create_timer(1.6).timeout
-		
-		claw_rect.visible = false
-		damage_overlay.visible = false
+		if overlay_tween:
+			overlay_tween.kill()
+		overlay_tween = create_tween()
+		overlay_tween.tween_property(damage_overlay, "modulate:a", 0.0, 0.8)
+		overlay_tween.tween_callback(damage_overlay.hide)

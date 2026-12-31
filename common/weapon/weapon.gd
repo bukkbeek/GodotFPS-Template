@@ -130,7 +130,7 @@ func try_fire(is_initial_press: bool = false) -> bool:
 			return false
 		
 		# Check ammo in inventory
-		if not Bullets._consume_ammo(bullet_type, 0):  # Just check, don't consume yet
+		if not reload_required and not _has_reserve_ammo():
 			if empty_mag_sfx and not played_empty_sound_this_press:
 				empty_mag_sfx.play()
 				played_empty_sound_this_press = true
@@ -138,6 +138,10 @@ func try_fire(is_initial_press: bool = false) -> bool:
 	
 	fire_weapon()
 	return true
+
+func _has_reserve_ammo() -> bool:
+	var available: int = Bullets._get_ammo(bullet_type)
+	return available == -1 or available >= consume  # -1 is infinite
 
 func fire_weapon() -> void:
 	# Consume ammo from magazine or inventory (melee skips this entirely)
@@ -206,7 +210,7 @@ func fire_weapon() -> void:
 	Global.camera_shake.emit()
 
 func start_reload() -> void:
-	if is_reloading or not reload_required:
+	if is_reloading or not reload_required or current_mag >= mag_capacity:
 		return
 	
 	# Check if we have ammo to reload

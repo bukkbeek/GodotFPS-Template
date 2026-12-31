@@ -3,6 +3,7 @@ extends Control
 @onready var enemies_label: Label = $EnemiesLabel
 @onready var bullets_label: Label = $BulletsLabel
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var death_label: Label = $DeathLabel
 
 var weapons_manager = null
 
@@ -12,6 +13,9 @@ func _ready() -> void:
 	Global.bullets_changed.connect(_on_bullets_changed)
 	Global.player_health_changed.connect(_on_player_health_changed)
 	Global.enemy_count_changed.connect(_on_enemy_count_changed)
+	
+	Global.player_dead.connect(death_label.show)
+	Global.player_respawned.connect(death_label.hide)
 	
 	# Get weapons manager from player
 	if Global.player:
@@ -25,6 +29,11 @@ func _ready() -> void:
 func _on_bullets_changed() -> void:
 	if not weapons_manager or not weapons_manager.current_weapon:
 		bullets_label.text = "AMMO: --/--"
+		return
+	
+	# Melee weapons have no ammo to show
+	if weapons_manager.current_weapon.is_melee_weapon:
+		bullets_label.text = "AMMO: ∞"
 		return
 	
 	var current_mag = weapons_manager.get_current_mag()
@@ -52,5 +61,6 @@ func _on_player_health_changed(_health_change:float,current_health:float,max_hea
 		
 
 func update_health_bar(current_health,max_health) -> void:
-	health_bar.value = current_health
+	# Set the maximum first, the bar clamps its value to it
 	health_bar.max_value = max_health
+	health_bar.value = current_health

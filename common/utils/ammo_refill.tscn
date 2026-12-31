@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cgoygf7qkqsrx"]
 
-[ext_resource type="Script" uid="uid://mnujuqmr77m7" path="res://common/utils/ammo_refil.gd" id="1_85p68"]
+[ext_resource type="Script" uid="uid://mnujuqmr77m7" path="res://common/utils/ammo_refill.gd" id="1_85p68"]
 [ext_resource type="Material" uid="uid://ddi1thcgfss0y" path="res://resources/materials/fps_demo_mat.material" id="1_yj3di"]
 [ext_resource type="Material" uid="uid://bu6ly2xubvtj3" path="res://resources/materials/fps_demo_outlined_mat.material" id="2_85p68"]
 [ext_resource type="Material" uid="uid://cfwdibvslri3w" path="res://resources/materials/white_mat.material" id="4_anjjt"]
@@ -59,7 +59,7 @@ size = Vector3(1.4, 0.90000004, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_85p68"]
 size = Vector3(3.2, 1.5, 2.5)
 
-[node name="AmmoRefil" type="Area3D" unique_id=1503917819 node_paths=PackedStringArray("outline_mesh")]
+[node name="AmmoRefill" type="Area3D" unique_id=1503917819 node_paths=PackedStringArray("outline_mesh")]
 script = ExtResource("1_85p68")
 outline_mesh = NodePath("crate/outline")
 
@@ -75,6 +75,7 @@ surface_material_override/0 = ExtResource("4_anjjt")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1271249047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+collision_layer = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1668273346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.45000002, 0.5)

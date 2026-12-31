@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://85o1fose5ay1" path="res://common/utils/active_camera.gd" id="2_boad6"]
 [ext_resource type="Script" uid="uid://crk1vovs3vyif" path="res://common/managers/weapons_manager.gd" id="3_rgyib"]
 [ext_resource type="PackedScene" uid="uid://dw2hcpsqkygc2" path="res://weapons/pistol.tscn" id="4_hg6s5"]
-[ext_resource type="PackedScene" uid="uid://5r64a43lxupx" path="res://weapons/assualt_rifle.tscn" id="5_8t03j"]
-[ext_resource type="PackedScene" uid="uid://cwnp28v78he3g" path="res://weapons/assualt_burst.tscn" id="6_2ieo8"]
+[ext_resource type="PackedScene" uid="uid://5r64a43lxupx" path="res://weapons/assault_rifle.tscn" id="5_8t03j"]
+[ext_resource type="PackedScene" uid="uid://cwnp28v78he3g" path="res://weapons/assault_burst.tscn" id="6_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://54mnvp5mwdb2" path="res://weapons/lmg.tscn" id="7_ebec5"]
 [ext_resource type="PackedScene" uid="uid://c5cmenins5u2w" path="res://weapons/knife.tscn" id="8_yllr7"]
 [ext_resource type="Script" uid="uid://gku3bplish0s" path="res://common/utils/weapon_sub_viewport.gd" id="17_tqiix"]
@@ -39,7 +39,7 @@ cull_mask = 1048573
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 script = ExtResource("3_rgyib")
 follow_speed = 50.0
-weapons_array = [NodePath("Knife"), NodePath("Pistol"), NodePath("AssualtRifle"), NodePath("AssualtBurstRifle"), NodePath("LMG")]
+weapons_array = [NodePath("Knife"), NodePath("Pistol"), NodePath("AssaultRifle"), NodePath("AssaultBurstRifle"), NodePath("LMG")]
 
 [node name="RayCastOrigin" type="Node3D" parent="WeaponsManager" unique_id=964028775]
 
@@ -51,9 +51,9 @@ collision_mask = 6
 
 [node name="Pistol" parent="WeaponsManager" unique_id=1058031305 instance=ExtResource("4_hg6s5")]
 
-[node name="AssualtRifle" parent="WeaponsManager" unique_id=240215704 instance=ExtResource("5_8t03j")]
+[node name="AssaultRifle" parent="WeaponsManager" unique_id=240215704 instance=ExtResource("5_8t03j")]
 
-[node name="AssualtBurstRifle" parent="WeaponsManager" unique_id=13097583 instance=ExtResource("6_2ieo8")]
+[node name="AssaultBurstRifle" parent="WeaponsManager" unique_id=13097583 instance=ExtResource("6_2ieo8")]
 
 [node name="LMG" parent="WeaponsManager" unique_id=635718025 instance=ExtResource("7_ebec5")]
 

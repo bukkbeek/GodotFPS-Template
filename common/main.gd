@@ -1,11 +1,2 @@
 extends Node3D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# Root of the demo scene. Add game flow here, e.g. a game over screen on Global.player_dead.

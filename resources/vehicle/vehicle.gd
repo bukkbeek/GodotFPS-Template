@@ -44,6 +44,7 @@ var _cam_pitch: float = 0.0
 func _ready() -> void:
 	camera.current = false
 	Global.activate_pressed.connect(_on_activate_pressed)
+	Global.player_dead.connect(_on_player_dead)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,7 +70,9 @@ func _process(delta: float) -> void:
 	var turn_right := Input.is_action_pressed("right")
 	var braking := Input.is_action_pressed("brake")
 
-	if throttle:
+	if _get_wheel_rpm() >= max_rpm:
+		engine_force = 0.0
+	elif throttle:
 		engine_force = engine_force_value
 	elif reverse:
 		engine_force = -engine_force_value
@@ -91,6 +94,22 @@ func _process(delta: float) -> void:
 	_update_engine_audio()
 
 
+# Keep the hidden player with the vehicle, so enemies chase the vehicle and not
+# the spot where the player got in
+func _physics_process(_delta: float) -> void:
+	if is_driving and Global.player:
+		Global.player.global_position = global_position
+
+
+# Fastest wheel, in either direction
+func _get_wheel_rpm() -> float:
+	var rpm := 0.0
+	for child in get_children():
+		if child is VehicleWheel3D:
+			rpm = maxf(rpm, absf(child.get_rpm()))
+	return rpm
+
+
 func _on_activate_pressed() -> void:
 	if is_driving:
 		_exit_vehicle()
@@ -98,9 +117,14 @@ func _on_activate_pressed() -> void:
 		_enter_vehicle()
 
 
+func _on_player_dead() -> void:
+	if is_driving:
+		_exit_vehicle()
+
+
 func _enter_vehicle() -> void:
 	var player := Global.player
-	if not player:
+	if not player or not player.is_alive:
 		return
 
 	is_driving = true
@@ -114,6 +138,8 @@ func _enter_vehicle() -> void:
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	player.visible = false
+	player.collision_shape.set_deferred("disabled", true)
+	player.velocity = Vector3.ZERO
 
 	camera.make_current()
 
@@ -144,6 +170,7 @@ func _exit_vehicle() -> void:
 	Global.in_vehicle = false
 
 	player.global_position = player_exit.global_position
+	player.collision_shape.set_deferred("disabled", false)
 
 	player.visible = true
 	player.set_physics_process(true)
@@ -171,11 +198,11 @@ func _update_engine_audio() -> void:
 
 
 func _update_outline() -> void:
-	var show := player_in_range and not is_driving
+	var show_outline := player_in_range and not is_driving
 	if vehicle_outline_mesh:
-		vehicle_outline_mesh.visible = show
+		vehicle_outline_mesh.visible = show_outline
 	if door_outline_mesh:
-		door_outline_mesh.visible = show
+		door_outline_mesh.visible = show_outline
 
 
 func _on_door_area_3d_body_entered(body: Node3D) -> void:
@@ -191,6 +218,6 @@ func _on_door_area_3d_body_exited(body: Node3D) -> void:
 
 
 func _on_bumper_body_entered(body: Node3D) -> void:
-	if Global.in_vehicle and body and body.has_method("get_damage"):
+	if is_driving and body and body != Global.player and body.has_method("get_damage"):
 		var direction = global_position.direction_to(body.global_position)
 		body.get_damage(damage, direction)
