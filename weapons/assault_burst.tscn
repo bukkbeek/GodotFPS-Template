@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dtkna74y7fni" path="res://common/weapon/weapon_base.tscn" id="1_l61x2"]
 
-[node name="AssualtBurstRifle" unique_id=1058031305 instance=ExtResource("1_l61x2")]
+[node name="AssaultBurstRifle" unique_id=1058031305 instance=ExtResource("1_l61x2")]
 firing_distance = 60.0
 animation_fire = "assualt_burst_fire"
 animation_reload = "assualt_burst_reload"
